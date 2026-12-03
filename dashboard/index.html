@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="pulse" aria-hidden="true"></span>
+    <div>
+      <h1>TOKEN RADAR</h1>
+      <p class="tag">Which protocol is worth farming next — and what its launch would be worth.</p>
+    </div>
+  </div>
+  <div class="stats" id="stats" aria-live="polite"></div>
+</header>
+
+<section class="method" id="method">
+  <h2>How the value is scored</h2>
+  <p>Every row below <strong>records no token</strong> in the snapshot — that is DefiLlama's record, not proof it has none — and is not a wrapped, staked or bridged product of a token that already trades. Its implied launch value is its own TVL times a <strong>peer multiple</strong> (the median market-cap&nbsp;/&nbsp;TVL of the token-bearing protocols in its category), adjusted by its <strong>7-day TVL change</strong>, how long it has run with <strong>no token</strong>, and how many <strong>chains</strong> it runs on. No name is hardcoded anywhere: the snapshot's figures rank the board. The value is this radar's own claim, never a prediction that a token will launch, or when.</p>
+  <p class="fine">Snapshot: every protocol DefiLlama tracks at or above $5,000,000 TVL, fetched <span id="asof"></span>. The watchlist is the 40 protocols at or above the $50,000,000 floor; the board ranks 240, reaching below the floor to find launches early.</p>
+</section>
+
+<section class="controls" aria-label="Filter and sort the board">
+  <label>Search <input id="q" type="search" placeholder="protocol name or slug…" autocomplete="off"></label>
+  <label>Category <select id="category"><option value="all">All categories</option></select></label>
+  <label>Chain <select id="chain"><option value="all">All chains</option></select></label>
+  <label>Sort by
+    <select id="sort">
+      <option value="implied">Implied value</option>
+      <option value="tvl">TVL</option>
+      <option value="growth">7-day growth</option>
+      <option value="age">Age without a token</option>
+    </select>
+  </label>
+  <label class="check"><input id="watchlistOnly" type="checkbox"> Watchlist only</label>
+  <p class="count" id="count" aria-live="polite"></p>
+</section>
+
+<main class="layout">
+  <div class="board-wrap">
+    <table class="board" id="board">
+      <thead>
+        <tr><th scope="col">#</th><th scope="col">Protocol</th><th scope="col">Category</th><th scope="col">Chains</th><th scope="col" class="num">TVL</th><th scope="col" class="num">7d</th><th scope="col" class="num">Age</th><th scope="col" class="num">Implied value</th></tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="empty" id="empty" hidden>No protocol matches this filter. Clear the search or widen the category.</p>
+  </div>
+  <aside class="detail" id="detail" aria-live="polite"></aside>
+</main>
+
+<footer class="foot">
+  <p>Not financial advice. Implied values are a model built from the snapshot's own figures; a protocol on this board may still have a token its DefiLlama record does not carry, and may never issue one. Farm steps name costs and times as estimates — check the protocol's own site before moving funds.</p>
+  <p>Token Radar · data: DefiLlama public API via the sealed snapshot · page renders with no network.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
